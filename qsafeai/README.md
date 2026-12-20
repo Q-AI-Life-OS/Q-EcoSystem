@@ -1,14 +1,13 @@
-@'
 # qsafeai
 
-Core utilities for the Q Intelligence ecosystem.
+Small, dependency-free core utilities for Q Intelligence applications.
 
 ## Features
 
-- Configuration management
-- Validation helpers
-- Logging utilities
-- Common exceptions
+- In-memory, mapping-based, and environment-based configuration
+- Email, URL, and non-empty value validation helpers
+- Named logger setup without changing global logging configuration
+- Common exception types
 
 ## Installation
 
@@ -16,24 +15,22 @@ Core utilities for the Q Intelligence ecosystem.
 pip install qsafeai
 ```
 
+## Usage
+
+```python
+from qsafeai import Config, get_logger, is_email
+
+config = Config.from_env("QSAFEAI_", required=("service_name",))
+logger = get_logger(config.require("service_name"))
+
+if not is_email("support@example.com"):
+    logger.warning("Invalid support address")
+```
+
+Environment variable names matching the prefix are exposed as lowercase keys
+with the prefix removed. Values remain strings; applications should parse
+typed settings explicitly.
+
 ## Status
-Currently in early development (v0.0.1). '@ | Set-Content README.md
 
----
-
-## 4. Create __init__.py
-
-```powershell
-@'
-"""
-qsafeai
-
-Core utilities for the Q Intelligence ecosystem.
-"""
-
-__version__ = "0.0.1"
-
-from qsafeai.config import Config
-from qsafeai.exceptions import qsafeaiError
-from qsafeai.validation import is_email
-'@ | Set-Content src\qsafeai\__init__.py
+Early development (v0.0.2).
