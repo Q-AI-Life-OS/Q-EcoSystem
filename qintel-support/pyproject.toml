@@ -1,6 +1,22 @@
 [project]
-name = "qintel-core"
-version = "0.0.1"
-description = "Core utilities for the Q Intelligence ecosystem"
+name = "qintel-support"
+version = "0.0.2"
+description = "Ticket classification, sentiment, and support triage utilities"
 readme = "README.md"
 requires-python = ">=3.10"
+dependencies = [
+    "qintel-core>=0.0.1",
+    "qintel-sentiment>=0.0.2",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["qintel_support*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
