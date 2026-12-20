@@ -1,6 +1,18 @@
 [project]
 name = "qintel-safeai"
-version = "0.0.1"
-description = "Core utilities for the Q Intelligence ecosystem"
+version = "0.0.2"
+description = "Heuristic prompt and secret detection with safety checks"
 readme = "README.md"
 requires-python = ">=3.10"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["qcore*", "qintel_safeai*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

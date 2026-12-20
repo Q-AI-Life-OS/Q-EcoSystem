@@ -12,7 +12,8 @@ from qcore.validation import is_email
 
 from qcore.detector import (
     detect_prompt_injection,
-    detect_jailbreak
+    detect_jailbreak,
+    detect_secret,
 )
 
 from qcore.scoring import (
